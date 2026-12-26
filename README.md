@@ -136,6 +136,18 @@ api.any({ method: 'GET', url: '/product', params: { id: 1 } })
 - data - Object - the object jumping the wire
 - axiosConfig - Object - config passed along to the `axios` request (optional)
 
+The third argument accepts [Axios request config options](https://axios-http.com/docs/req_config).
+For example, pass `params` to add a query string to a POST, or `data` to send a body
+with a DELETE if your API accepts one:
+
+```js
+// POST /todos?notify=true with a JSON body
+api.post('/todos', { note: 'buy milk' }, { params: { notify: true } })
+
+// DELETE /todos/42 with no query string and a JSON body
+api.delete('/todos/42', {}, { data: { reason: 'duplicate' } })
+```
+
 `any` only accept one parameter
 
 - config - Object - config passed along to the `axios` request, this object same as `axiosConfig`
